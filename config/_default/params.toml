@@ -1,7 +1,7 @@
 hero = true
 
 # hero 风格："pehe" | "dsh" | "video" | "image" | "bing"
-heroStyle = "bing"
+heroStyle = "pehe"
 
 # hero 媒体格式："mp4" | "dogecloud" | "aliyun" | "tencent" | "image" | "bing"
 heroStyleFmt = "bing"
