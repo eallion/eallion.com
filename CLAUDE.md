@@ -32,7 +32,7 @@ pnpm clean
 ### Production Build (actual pipeline used online)
 
 ```bash
-pnpm fetch:ghost && pnpm gen:llms && pnpm build:hugo && pnpm build:pagefind
+pnpm fetch:ghost && pnpm fetch:stats && pnpm build:hugo
 ```
 
 ### Content Fetching
@@ -57,17 +57,11 @@ pnpm fetch:stats
 # Ghost content + stats
 pnpm fetch:ghost
 
-# Build Hugo static site
+# Build Hugo static site (also builds the native search index)
 pnpm build:hugo
-
-# Build Pagefind search index
-pnpm build:pagefind
 
 # Syntax highlighting theme
 pnpm build:chroma
-
-# Local search preview
-pnpm dev:pagefind
 ```
 
 ### Theme Management
@@ -86,7 +80,7 @@ pnpm theme:update
 
 2. **Static Generation**: Hugo builds static site and native LLMs (`llms.txt`, `llms-full.txt`) from fetched markdown content
 4. **CSS Pipeline**: TailwindCSS v4 compiles from `assets/css/input.css` to `assets/css/main.css`
-5. **Pagefind**: Build search index after Hugo output
+5. **Hugo Search**: Hugo builds and publishes the chunked search index under `/_search`
 6. **Deployment**: GitHub Actions deploy to Cloudflare Pages + Alibaba Cloud OSS
 
 ### Directory Structure
@@ -146,8 +140,7 @@ pnpm theme:update
 2. **Ghost Fetch**: Pull posts and pages from Ghost Admin API, generate markdown with TOML frontmatter
 3. **Stats Fetch**: Aggregate data from Mastodon, Steam, NeoDB, Penta, GitHub (per-API failure logging with `✗` prefix)
 4. **CSS Build**: TailwindCSS v4 processes `assets/css/input.css`
-5. **Hugo Build**: Static site generation with native `llms.txt` and `llms-full.txt`
-6. **Pagefind**: Build search index
+5. **Hugo Build**: Static site generation with native `llms.txt`, `llms-full.txt`, and the built-in search index
 
 ## Key Files to Understand
 

@@ -27,5 +27,22 @@ ignoreFiles = [
 [pagination]
   pagerSize = 10 # <- Set the desired number of posts per page
 
+[search]
+  enable = true
+  # 只索引普通页面，避免把首页、归档页等列表页混入结果
+  [[search.includes]]
+    kind = 'page'
+  # 这些页面由专用布局生成，不属于可搜索的文章内容
+  [[search.excludes]]
+    path = '{/links,/links/**}'
+  [[search.excludes]]
+    path = '{/stats,/stats/**}'
+  [[search.excludes]]
+    path = '{/whisper,/whisper/**}'
+  [[search.excludes]]
+    path = '{/milestone,/milestone/**}'
+  [[search.excludes]]
+    path = '{/go,/go/**}'
+
 [build]
   writeStats = true

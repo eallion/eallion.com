@@ -73,14 +73,14 @@ origin	git@git.eallion.com:eallion/eallion.com.git (push)
 ## Content Pipeline
 
 ```txt
-Ghost Admin API → ghost-fetch-*.js → Markdown (content/blog/) → Hugo → Pagefind → Deploy
+Ghost Admin API → ghost-fetch-*.js → Markdown (content/blog/) → Hugo (内置搜索) → Deploy
 ```
 
 - **Ghost 6** 作为 Headless CMS 管理文章内容
 - `scripts/ghost-fetch-posts.js` 通过 Admin API 拉取文章，转换为 Hugo Markdown
 - `scripts/ghost-fetch-pages.js` 拉取页面（about、links、stats 等）
 - `scripts/fetch-stats.js` 聚合外部 API 数据（Mastodon、Steam、NeoDB、Penta、GitHub）
-- **Hugo** 构建静态站点并原生生成 `llms.txt` 和 `llms-full.txt`，**Pagefind** 构建搜索索引
+- **Hugo** 构建静态站点并原生生成 `llms.txt`、`llms-full.txt` 和内置搜索索引
 
 ---
 
@@ -91,7 +91,7 @@ Ghost Admin API → ghost-fetch-*.js → Markdown (content/blog/) → Hugo → P
 pnpm build
 
 # 仅拉取 Ghost 内容 + 构建
-pnpm fetch:ghost && pnpm fetch:stats && pnpm build:hugo && pnpm build:pagefind
+pnpm fetch:ghost && pnpm fetch:stats && pnpm build:hugo
 ```
 
 ### Ghost 内容拉取
@@ -133,21 +133,15 @@ pnpm build:css
 # Chroma 代码高亮 CSS
 pnpm build:chroma
 
-# Hugo 静态站点
+# Hugo 静态站点（同时生成内置搜索索引）
 pnpm build:hugo
-
-# Pagefind 搜索索引
-pnpm build:pagefind
 ```
 
 ### 开发
 
 ```bash
-# Tailwind 监听 + Hugo server
+# Tailwind 监听 + Hugo server（Hugo server 会自动生成搜索索引）
 pnpm dev
-
-# 本地搜索预览
-pnpm dev:pagefind
 ```
 
 ### 清理
