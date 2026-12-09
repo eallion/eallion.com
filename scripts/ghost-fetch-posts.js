@@ -6,12 +6,12 @@ const jwt = require('jsonwebtoken');
 const { stringify } = require('smol-toml');
 const TurndownService = require('turndown');
 const { gfm } = require('turndown-plugin-gfm');
+const { normalizeMarkdown } = require('./lib/normalize-markdown');
 
 const GHOST_API_URL = process.env.GHOST_ADMIN_API_URL || 'https://ghost.eallion.com';
 const GHOST_ADMIN_API_KEY = process.env.GHOST_ADMIN_API_KEY;
 const BLOG_DIR = path.join(__dirname, '..', 'content', 'blog');
 
-const IMAGE_STYLENAME = '!hugo.webp';
 const KNOWN_CATEGORIES = new Set(['日志', '代码', '分享', '山贼', '精选', '演讲']);
 
 const args = parseArgs();
@@ -66,21 +66,6 @@ function restoreGhostRelativeUrls(content) {
     result = result.replace(new RegExp(escaped + '(?=/)', 'g'), '');
   }
   return result;
-}
-
-function addImageStylename(md) {
-  const blocks = [];
-  let result = md.replace(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/g, m => {
-    blocks.push(m);
-    return `\x00BLOCK${blocks.length - 1}\x00`;
-  });
-
-  result = result.replace(
-    /https?:\/\/images\.eallion\.com\/[^\s)"'<>]+/g,
-    url => url.endsWith(IMAGE_STYLENAME) ? url : url + IMAGE_STYLENAME
-  );
-
-  return result.replace(/\x00BLOCK(\d+)\x00/g, (_, i) => blocks[parseInt(i)]);
 }
 
 function parseLexical(lexical) {
@@ -320,7 +305,7 @@ async function main() {
     for (const post of posts) {
       const fm = buildFrontmatter(post);
       const rawMd = extractLexicalMarkdown(post.lexical) || turndown.turndown(post.html || '');
-      const markdown = addImageStylename(restoreGhostRelativeUrls(rawMd));
+      const markdown = normalizeMarkdown(restoreGhostRelativeUrls(rawMd));
       console.log(`  ${post.slug}.md (${markdown.length} chars)`);
     }
     console.log(`\nDry-run: ${posts.length} posts would be written.`);
@@ -335,7 +320,7 @@ async function main() {
   for (const post of posts) {
     const fm = buildFrontmatter(post);
     const rawMd = extractLexicalMarkdown(post.lexical) || turndown.turndown(post.html || '');
-    const markdown = addImageStylename(restoreGhostRelativeUrls(rawMd));
+    const markdown = normalizeMarkdown(restoreGhostRelativeUrls(rawMd));
 
     const frontmatter = stringify(fm);
     const content = `+++\n${frontmatter}+++\n\n${markdown}\n`;
