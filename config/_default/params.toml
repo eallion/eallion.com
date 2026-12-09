@@ -25,7 +25,7 @@ heroStyleUrl = "https://api.eallion.com/bing?type=image"
 # heroStyleTencentAppId = "" # 腾讯云账号 AppID
 # heroStyleTencentFileId = "" # 腾讯云点播媒体 FileID
 # heroStyleTencentPsign = "" # 腾讯云播放器签名 (psign，可选)
-# heroStyleTencentLicenseUrl = "" # 腾讯云 Web 播放器 License URL (可选)
+# heroStyleTencentLicenseUrl = "" # 必填：TCPlayer v5.0.0 起强制校验 License，基础版可在视立方控制台免费申请，有效期 1 年，按域名绑定
 # 是否开启返回顶部按钮（带环形阅读进度条）：true | false（默认 true）
 backToTop = true
 
