@@ -29,6 +29,15 @@ ignoreFiles = [
 
 [search]
   enable = true
+  # 字段权重：标题 > 小标题 > 摘要/关键词 > 正文
+  # description 与 summary 在本文库中 569/572 完全重复，权重给 0 避免同一段文字计两次
+  [search.fields]
+    title = 8
+    headings = 4
+    keywords = 3
+    summary = 3
+    description = 0
+    content = 1
   # 只索引普通页面，避免把首页、归档页等列表页混入结果
   [[search.includes]]
     kind = 'page'
