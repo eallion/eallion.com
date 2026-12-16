@@ -93,7 +93,7 @@ defaultFeature = "https://e.content-delivery-network.cn/ghost/content/images/cus
 # OG Image URL (for social sharing cards, optional)
 # If set, uses this API URL to generate OG images
 # If not set, falls back to page image or defaultFeature
-ogImageURL = "https://og.eallion.com/api/og?title="
+ogImageURL = "https://og.eallion.com/api/og?slug="
 
 # Comment system (giscus | waline | utterances | twikoo | disqus)
 [comment]
