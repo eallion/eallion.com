@@ -1,31 +1,11 @@
 hero = true
 
-# hero 风格："pehe" | "dsh" | "video" | "image" | "bing"
+# hero 风格："pehe" | "image"
 heroStyle = "pehe"
 
-# hero 媒体格式："mp4" | "dogecloud" | "aliyun" | "tencent" | "image" | "bing"
-heroStyleFmt = "bing"
-
-# hero 媒体资源地址，对应 heroStyleFmt，支持图片地址，图片 API，视频地址
+# image 风格的背景图地址
 heroStyleUrl = "https://api.eallion.com/bing?type=image"
 
-# hero 右下角说明信息（支持 HTML。可覆盖 Bing 每日一图自动获取的标题，也可为 video/image/dsh/pehe 等风格提供自定义说明）
-# heroStyleInfo = ""
-
-# 多吉云视频点播配置 (当 heroStyleFmt = "dogecloud" 时)
-# heroStyleDogecloudUserId = 5123 # 多吉云用户 ID
-# heroStyleDogecloudVcode = "c1e7ae0d02223b03" # 多吉云视频 vcode
-
-# 阿里云视频点播配置 (当 heroStyleFmt = "aliyun" 时)
-# heroStyleAliyunVid = "" # 阿里云点播媒体 ID (vid)
-# heroStyleAliyunPlayAuth = "" # 阿里云点播播放凭证 (PlayAuth，可选)
-# heroStyleAliyunLicenseKey = "" # 阿里云 Web 播放器 LicenseKey (可选)
-
-# 腾讯云云点播配置 (当 heroStyleFmt = "tencent" 时)
-# heroStyleTencentAppId = "" # 腾讯云账号 AppID
-# heroStyleTencentFileId = "" # 腾讯云点播媒体 FileID
-# heroStyleTencentPsign = "" # 腾讯云播放器签名 (psign，可选)
-# heroStyleTencentLicenseUrl = "" # 必填：TCPlayer v5.0.0 起强制校验 License，基础版可在视立方控制台免费申请，有效期 1 年，按域名绑定
 # 是否开启返回顶部按钮（带环形阅读进度条）：true | false（默认 true）
 backToTop = true
 
@@ -238,23 +218,10 @@ enableStyleName = true
   feedId = "42331815237783556"
   userId = "41909911558319104"
 
-# Hero 首页文案与链接配置
+# Hero 首页文案与链接（站点个性覆盖；通用文案由主题 i18n 提供）
 [heroContent]
   eyebrowSuffix = "的 博客"
   sloganAuthor = "— Louis Pasteur"
-  primaryCtaText = "浏览文章"
-  primaryCtaUrl = "/blog/"
-  secondaryCtaText = "RSS 订阅"
-  secondaryCtaUrl = "/index.xml"
-  statsKicker = "Blog Overview"
-  statsTitle = "站点统计"
-  statsLinkText = "查看详情"
   statsLinkUrl = "/stats/"
   statsFootLinkText = "关于博客"
   statsFootLinkUrl = "/about/"
-  statArticleLabel = "文章"
-  statCategoryLabel = "分类"
-  statTagLabel = "标签"
-  statWordLabel = "字数"
-  featureBadge = "LATEST"
-  featureMoreText = "阅读全文"

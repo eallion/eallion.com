@@ -24,27 +24,27 @@ html.dark .chroma,
 html.dark .chroma * {
   /* GitHub Dark Dimmed */
   color: var(--color-text-dimmed-highlight);
-  background-color: var(--color-bg-dimmed-secondary);
+  background-color: var(--color-bg-dimmed-primary);
 }
 
 /* Tailwindcss Custom */
 /* 关键：只选择不是 <pre> 标签的直接子元素的 <code> */
 .prose code:not(pre > code) {
-  /* GitHub Light */
-  background-color: var(--color-gh-bg-primary);
-  color: var(--color-gh-text-primary);
-  border: 1px solid var(--color-gh-border-primary);
+  background-color: rgba(175, 184, 193, 0.2);
+  color: inherit;
+  border: 0;
   border-radius: 6px;
   padding: 0.2em 0.4em;
+  font-size: 0.85em;
   line-height: normal;
-  display: inline-block;
+  display: inline;
+  overflow-wrap: anywhere;
 }
 
 .dark .prose code:not(pre > code) {
-  /* GitHub Dark Dimmed */
-  background-color: #656c7633;
+  background-color: rgba(110, 118, 129, 0.4);
   color: var(--color-text-dimmed-highlight);
-  border: 1px solid var(--color-border-dimmed-primary);
+  border: 0;
 }
 
 /* Tailwind CSS Blockquote p */
@@ -103,51 +103,6 @@ html.dark .chroma * {
   /* 默认高度 */
   vertical-align: middle;
   /* 保持图标垂直对齐 */
-}
-
-/* 添加 "not by AI" 徽章 */
-.notbyai {
-    display: block;
-    margin: 0;
-    padding: 0;
-    width: 131px;
-    height: 42px;
-    background-repeat: no-repeat;
-}
-
-.notbyai.written {
-    background-image: url(/assets/images/not-by-ai/written-by-human/svg/written-by-human-not-by-ai-badge-white.svg);
-}
-
-.notbyai.produced {
-    background-image: url(/assets/images/not-by-ai/produced-by-human/svg/produced-by-human-not-by-ai-badge-white.svg);
-}
-
-.notbyai.painted {
-    background-image: url(/assets/images/not-by-ai/painted-by-human/svg/painted-by-human-not-by-ai-badge-white.svg);
-}
-
-.dark .notbyai.written {
-    background-image: url(/assets/images/not-by-ai/written-by-human/svg/written-by-human-not-by-ai-badge-black.svg);
-}
-
-.dark .notbyai.produced {
-    background-image: url(/assets/images/not-by-ai/produced-by-human/svg/produced-by-human-not-by-ai-badge-black.svg);
-}
-
-.dark .notbyai.painted {
-    background-image: url(/assets/images/not-by-ai/painted-by-human/svg/painted-by-human-not-by-ai-badge-black.svg);
-}
-
-/* 添加 "Non Bot" 徽章 */
-.nonbot {
-    display: block;
-    margin: 0;
-    padding: 0;
-    width: 52px;
-    height: 42px;
-    background-repeat: no-repeat;
-    background-image: url(/assets/images/nonbot/nonbot_pledged_logo.svg);
 }
 
 /* 针对所有在 .timeline 容器内的 h3 元素应用隐藏样式 */
