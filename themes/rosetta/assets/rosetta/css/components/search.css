@@ -1,0 +1,130 @@
+/* 搜索：触发按钮与居中对话框 */
+
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2rem;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  font-size: var(--text-sm);
+}
+
+.search-trigger[hidden] {
+  display: none;
+}
+
+.search {
+  inline-size: min(92vw, 40rem);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.search:modal {
+  overscroll-behavior: contain;
+}
+
+.search::backdrop {
+  background-color: color-mix(in oklab, var(--color-fg) 50%, transparent);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.search__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.search__bar search {
+  display: block;
+  flex: 1;
+}
+
+.search__input {
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+}
+
+.search__close {
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  font-size: var(--text-sm);
+}
+
+.search__status {
+  min-block-size: 1.5em;
+  margin-block: var(--space-3) 0;
+  font-size: var(--text-sm);
+  color: var(--color-fg-muted);
+}
+
+.search__results {
+  display: grid;
+  gap: var(--space-4);
+  max-block-size: 60vh;
+  margin-block: var(--space-3) 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.search__results li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.search__results p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-fg-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity var(--duration) var(--ease), translate var(--duration) var(--ease), display var(--duration), overlay var(--duration);
+    transition-behavior: allow-discrete;
+  }
+
+  .search:not([open]) {
+    opacity: 0;
+    translate: 0 var(--space-2);
+  }
+
+  @starting-style {
+    .search[open] {
+      opacity: 0;
+      translate: 0 var(--space-2);
+    }
+  }
+
+  .search::backdrop {
+    opacity: 1;
+    transition: opacity var(--duration) var(--ease), display var(--duration), overlay var(--duration);
+    transition-behavior: allow-discrete;
+  }
+
+  .search:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .search[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}

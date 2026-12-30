@@ -45,8 +45,35 @@ startYear = 2006
 copyright_name = "eallion.com"
 icp = "鄂ICP备2026050071号-1"
 mps = "鄂公网安备42280202423036号"
-description = 'Gemini, Millennials, Tiger, Normie, Kōjigen, N24SWD, AIWS, Upekkha. Geeker, Gamer, Blogger.'
-keywords = ["Gemini", "Millennials", "Tiger", "Normie", "Kōjigen", "N24SWD", "AIWS", "Upekkha", "Geeker", "Gamer", "Blogger"]
+description = 'Millennials, Gemini, Tiger, Normie, Kōjigen, N24SWD, AIWS, Upekkhā. Geeker, Gamer, Blogger.'
+keywords = ["Millennials", "Gemini", "Tiger", "Normie", "Kōjigen", "N24SWD", "AIWS", "Upekkhā", "Geeker", "Gamer", "Blogger"]
+heroTagGroups = [
+  ["Millennials", "Gemini", "Tiger", "Normie", "Kōjigen", "N24SWD", "AIWS", "Upekkhā"],
+  ["Geeker", "Gamer", "Blogger"],
+]
+# Hero 背景效果："soft-grid" | "aurora" | "soft-dots"
+heroBackground = "soft-dots"
+# soft-dots 点阵间距（px）
+heroDotSpacing = 40
+# Hero 标签排版："pills" | "outline" | "inline" | "columns" | "brand" | "caps"
+heroTagsStyle = "caps"
+# 两组标签分别指定样式（留空则两组都使用 heroTagsStyle）
+heroTagGroupStyles = []
+# Hero 标签位置："lead-right" | "lead-below" | "under-title" | "side-card" | "hero-strip"
+heroTagsPlacement = "under-title"
+# 是否在标签前显示 # 号
+heroTagHash = false
+heroMottoPhrases = [
+  "机会总是垂青于有准备的人！",
+  "チャンスは準備のできた心にのみ微笑む",
+  "기회는 준비된 자에게만 온다.",
+  "Le hasard ne favorise que les esprits préparés.",
+  "Der Zufall begünstigt nur den vorbereiteten Geist.",
+  "La suerte favorece a las mentes preparadas.",
+  "La fortuna aiuta solo le menti preparate.",
+  "Случай благоприятствует подготовленному уму.",
+  "O acaso favorece as mentes preparadas.",
+]
 mainSections = 'blog'
 archiveSize = 0 # <- Set the desired number of posts per archive page
 
@@ -69,8 +96,6 @@ showAuthor = false
 
 # 是否在文章元数据区域显示 Markdown 源码链接按钮
 showMarkdown = true
-
-nonbot = "https://nonbot.org/pledged/view/9cefed7c-dc57-4832-84ec-197314fda979"
 
 # Powered_by to set: | hugo | theme | full |
 powered_by = "full"
@@ -160,7 +185,7 @@ ogImageURL = "https://og.eallion.com/api/og?slug="
 [Author]
   id = "eallion"
   name = 'Charles Chin'
-  bio = 'Gemini, Millennials, Normie, Kōjigen, N24SWD, AIWS, Upekkha. Geeker, Gamer, Blogger.'
+  bio = 'Millennials, Gemini, Normie, Kōjigen, N24SWD, AIWS, Upekkhā. Geeker, Gamer, Blogger.'
   avatar = '/eallion.webp'
   email = "eallion.s+blog@gmail.com"
 
@@ -212,3 +237,24 @@ enableStyleName = true
 [rssnext]
   feedId = "42331815237783556"
   userId = "41909911558319104"
+
+# Hero 首页文案与链接配置
+[heroContent]
+  eyebrowSuffix = "的 博客"
+  sloganAuthor = "— Louis Pasteur"
+  primaryCtaText = "浏览文章"
+  primaryCtaUrl = "/blog/"
+  secondaryCtaText = "RSS 订阅"
+  secondaryCtaUrl = "/index.xml"
+  statsKicker = "Blog Overview"
+  statsTitle = "站点统计"
+  statsLinkText = "查看详情"
+  statsLinkUrl = "/stats/"
+  statsFootLinkText = "关于博客"
+  statsFootLinkUrl = "/about/"
+  statArticleLabel = "文章"
+  statCategoryLabel = "分类"
+  statTagLabel = "标签"
+  statWordLabel = "字数"
+  featureBadge = "LATEST"
+  featureMoreText = "阅读全文"
