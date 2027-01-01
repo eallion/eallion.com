@@ -29,6 +29,10 @@ ignoreFiles = [
 
 [search]
   enable = true
+  # 按小节建立索引，长文章的搜索结果可定位到具体标题
+  fragments = true
+  # 按文章标签筛选搜索结果
+  facets = ['params.tags']
   # 字段权重：标题 > 小标题 > 摘要/关键词 > 正文
   # description 与 summary 在本文库中 569/572 完全重复，权重给 0 避免同一段文字计两次
   [search.fields]

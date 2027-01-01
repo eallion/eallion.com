@@ -12,38 +12,26 @@
   }
 }
 
-/* 添加代码块高亮样式 */
-html:not(.dark) .chroma,
-html:not(.dark) .chroma * {
-  /* GitHub Light */
-  color: var(--color-gh-text-primary);
-  background-color: var(--color-gh-bg-primary);
-}
-
-html.dark .chroma,
-html.dark .chroma * {
-  /* GitHub Dark Dimmed */
-  color: var(--color-text-dimmed-highlight);
-  background-color: var(--color-bg-dimmed-primary);
-}
-
-/* Tailwindcss Custom */
-/* 关键：只选择不是 <pre> 标签的直接子元素的 <code> */
+/* Tailwindcss Custom: GitHub Light / GitHub Dark Dimmed inline code */
+/* 关键：只选择不是 pre 直接子元素的 code */
 .prose code:not(pre > code) {
-  background-color: rgba(175, 184, 193, 0.2);
-  color: inherit;
+  margin: 0;
+  padding: 0.2em 0.4em;
   border: 0;
   border-radius: 6px;
-  padding: 0.2em 0.4em;
-  font-size: 0.85em;
-  line-height: normal;
+  background-color: var(--color-gh-inline-bg-primary, #818b981f);
+  color: inherit;
+  font-size: 85%;
+  font-weight: 400;
+  line-height: inherit;
+  white-space: break-spaces;
   display: inline;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .dark .prose code:not(pre > code) {
-  background-color: rgba(110, 118, 129, 0.4);
-  color: var(--color-text-dimmed-highlight);
+  background-color: var(--color-gh-inline-bg-dimmed, #656c7633);
+  color: inherit;
   border: 0;
 }
 
@@ -156,3 +144,563 @@ html.dark .chroma * {
 #search-results-container mark {
   @apply rounded-sm px-1 font-bold;
 }
+
+/* Archive page: editorial index */
+.archive-list {
+  display: flex;
+  flex-direction: column;
+}
+
+#content > .archive-list {
+  margin-top: 1.75rem;
+}
+
+.archive-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.archive-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html.dark .archive-meta {
+  color: var(--color-text-dimmed-secondary);
+}
+
+.archive-meta-sep {
+  color: #d4d4d8;
+}
+
+html.dark .archive-meta-sep {
+  color: #545d68;
+}
+
+.archive-year {
+  scroll-margin-top: 4.5rem;
+  border-top: 1px solid #e4e4e7;
+}
+
+.archive-year:last-child {
+  border-bottom: 1px solid #e4e4e7;
+}
+
+html.dark .archive-year {
+  border-color: var(--color-border-dimmed-primary);
+}
+
+.archive-year-summary {
+  position: sticky;
+  top: 64px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1rem 0 0.8125rem;
+  border-bottom: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+html.dark .archive-year-summary {
+  background: rgba(34, 39, 46, 0.9);
+}
+
+.archive-year-summary::-webkit-details-marker {
+  display: none;
+}
+
+.archive-year-summary::marker {
+  content: "";
+}
+
+.archive-year-summary:focus-visible {
+  outline: 2px solid #a1a1aa;
+  outline-offset: 2px;
+}
+
+html.dark .archive-year-summary:focus-visible {
+  outline-color: #768390;
+}
+
+.archive-year[open] .archive-year-summary {
+  border-bottom-color: #f4f4f5;
+}
+
+html.dark .archive-year[open] .archive-year-summary {
+  border-bottom-color: rgb(68 76 86 / 0.55);
+}
+
+.archive-list .archive-year-title {
+  flex: none;
+  margin: 0;
+  color: #18181b;
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+html.dark .archive-list .archive-year-title {
+  color: var(--color-text-dimmed-primary);
+}
+
+.archive-year-count {
+  flex: 1;
+  color: #a1a1aa;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html.dark .archive-year-count {
+  color: var(--color-text-dimmed-secondary);
+}
+
+.archive-year-chevron {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa;
+  transition: transform 0.22s ease, color 0.18s ease;
+}
+
+html.dark .archive-year-chevron {
+  color: #768390;
+}
+
+.archive-year[open] .archive-year-chevron {
+  transform: rotate(90deg);
+}
+
+.archive-year-summary:hover .archive-year-chevron {
+  color: #52525b;
+}
+
+html.dark .archive-year-summary:hover .archive-year-chevron {
+  color: var(--color-text-dimmed-primary);
+}
+
+.archive-year-body {
+  padding: 0.125rem 0 1.5rem;
+}
+
+.archive-month {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 0.35rem 0;
+}
+
+.archive-month + .archive-month {
+  margin-top: 0.25rem;
+}
+
+.archive-list .archive-month-title {
+  margin: 0.35rem 0 0;
+  padding: 0.45rem 0 0;
+  color: #71717a;
+  font-size: 0.6875rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+html.dark .archive-list .archive-month-title {
+  color: var(--color-text-dimmed-secondary);
+}
+
+.archive-posts {
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-post {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3125rem 0;
+}
+
+.archive-post-link {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #3f3f46;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+html.dark .archive-post-link {
+  color: var(--color-text-dimmed-primary);
+}
+
+.archive-post-link:hover,
+.archive-post-link:focus-visible {
+  color: #18181b;
+  text-decoration: underline;
+  text-decoration-color: #a1a1aa;
+  text-underline-offset: 3px;
+}
+
+html.dark .archive-post-link:hover,
+html.dark .archive-post-link:focus-visible {
+  color: #fff;
+  text-decoration-color: #768390;
+}
+
+.archive-post-date {
+  flex: none;
+  color: #a1a1aa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html.dark .archive-post-date {
+  color: var(--color-text-dimmed-secondary);
+}
+
+/* Archive year index (desktop aside / mobile dialog) */
+.archive-sidebar-divider {
+  width: 100%;
+  max-width: 20rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.archive-year-scroll {
+  width: 100%;
+  max-width: 20rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.archive-year-index nav,
+.archive-year-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-year-index ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.archive-year-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 5px 10px 5px 12px;
+  border-radius: 0 6px 6px 0;
+  color: #71717a;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.archive-year-index a:hover,
+.archive-year-index a:focus-visible {
+  color: #18181b;
+  background: #f4f4f5;
+  text-decoration: none;
+}
+
+html.dark .archive-year-index a {
+  color: var(--color-text-dimmed-secondary);
+}
+
+html.dark .archive-year-index a:hover,
+html.dark .archive-year-index a:focus-visible {
+  color: var(--color-text-dimmed-primary);
+  background: #2d333b;
+}
+
+.archive-year-index a[data-active="true"] {
+  color: #18181b;
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 #18181b;
+}
+
+.archive-year-index a[data-active="true"] .archive-year-index-count {
+  color: #52525b;
+}
+
+html.dark .archive-year-index a[data-active="true"] {
+  color: var(--color-text-dimmed-primary);
+  box-shadow: inset 2px 0 0 var(--color-text-dimmed-primary);
+}
+
+html.dark .archive-year-index a[data-active="true"] .archive-year-index-count {
+  color: var(--color-text-dimmed-primary);
+}
+
+.archive-year-index-count {
+  color: #a1a1aa;
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+html.dark .archive-year-index-count {
+  color: #768390;
+}
+
+.toc-mobile-list .archive-year-index a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #52525b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+html.dark .toc-mobile-list .archive-year-index a {
+  color: var(--color-text-dimmed-secondary);
+}
+
+.toc-mobile-list .archive-year-index a[data-active="true"] {
+  box-shadow: none;
+  border-radius: 10px;
+  background: #f4f4f5;
+}
+
+html.dark .toc-mobile-list .archive-year-index a[data-active="true"] {
+  background: #2d333b;
+}
+
+@media (hover: hover) {
+  .toc-mobile-list .archive-year-index a:hover {
+    color: #18181b;
+    background: #f4f4f5;
+  }
+
+  html.dark .toc-mobile-list .archive-year-index a:hover {
+    color: var(--color-text-dimmed-primary);
+    background: #2d333b;
+  }
+}
+
+@media (max-width: 767px) {
+  .archive-year-summary {
+    top: 56px;
+    padding: 0.875rem 0 0.75rem;
+  }
+
+  .archive-list .archive-year-title {
+    font-size: 1.25rem;
+  }
+
+  .archive-month {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0 0.75rem;
+  }
+
+  .archive-list .archive-month-title {
+    font-size: 0.625rem;
+    letter-spacing: 0.07em;
+  }
+
+  .archive-post-link {
+    font-size: 0.875rem;
+  }
+
+  .archive-post-date {
+    font-size: 0.6875rem;
+  }
+
+  .archive-meta {
+    gap: 0.375rem;
+    font-size: 0.6875rem;
+  }
+}
+
+
+/* Article meta row under title: uniform typography, hairline category divider, outline Markdown action */
+.article-meta {
+  margin-top: 0.5rem;
+}
+
+.article-meta-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.article-meta-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .article-meta-main {
+    gap: 0.25rem 0.375rem;
+  }
+
+  .article-meta-actions {
+    gap: 0.375rem;
+  }
+}
+
+/* Very narrow phones: keep the two trailing icon actions together on a second row, no dangling separator */
+@media (max-width: 350px) {
+  .article-meta-rule-actions {
+    display: none;
+  }
+
+  .article-meta-actions {
+    flex-basis: 100%;
+  }
+}
+
+.article-meta-category {
+  color: #27272a;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+html.dark .article-meta-category {
+  color: var(--color-text-dimmed-primary);
+}
+
+.article-meta-category:hover,
+.article-meta-category:focus-visible {
+  color: #18181b;
+  text-decoration: underline;
+  text-decoration-color: #a1a1aa;
+  text-underline-offset: 3px;
+}
+
+html.dark .article-meta-category:hover,
+html.dark .article-meta-category:focus-visible {
+  color: #fff;
+  text-decoration-color: #768390;
+}
+
+.article-meta-rule {
+  flex: none;
+  width: 1px;
+  height: 0.95em;
+  background: #e4e4e7;
+}
+
+html.dark .article-meta-rule {
+  background: var(--color-border-dimmed-primary);
+}
+
+.article-meta-action {
+  flex: none;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.article-meta-action:hover,
+.article-meta-action:focus-visible {
+  color: #18181b;
+  text-decoration: none;
+}
+
+html.dark .article-meta-action:hover,
+html.dark .article-meta-action:focus-visible {
+  color: var(--color-text-dimmed-primary);
+}
+
+/* Social icons: banner 36px buttons / 20px icons; author card 32px / 18px for breathing room */
+.ds-article-banner__social {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.ds-article-banner__social-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ds-author-card__social {
+  width: 2rem;
+  height: 2rem;
+}
+
+.ds-author-card__social-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.ds-author-card {
+  padding: 1.25rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ds-author-card {
+    padding: 1.5rem 2rem;
+  }
+}
+
+.ds-author-card__social-row {
+  justify-content: flex-end;
+}
+
+.ds-author-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ds-author-card__badge {
+  align-self: flex-end;
+}
+
+@media (min-width: 640px) {
+  .ds-author-card__social-row {
+    width: auto;
+  }
+
+  .ds-author-card__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .ds-author-card__badge {
+    align-self: center;
+    margin-left: auto;
+  }
+}
+

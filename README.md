@@ -178,7 +178,7 @@ pnpm theme:update
 
 - Tailwind CSS 入口：`assets/css/input.css`
 - 自定义样式：`assets/css/custom.css`
-- 代码高亮：`assets/css/chroma.css`（`pnpm build:chroma` 生成）
+- 代码高亮：`themes/pehe/assets/css/chroma.css`（`pnpm build:chroma` 生成）
 - 自定义模板：`layouts/_default/`（嘀咕页、统计页等）
 - 页面数据：`assets/data/`（书影音、友情链接等）
 
@@ -242,12 +242,7 @@ cp .env.example .env.local
 pnpm build:chroma
 ```
 
-等同于：
-
-```bash
-hugo gen chromastyles --style=github | sed 's/\./html:not(.dark) ./' >> assets/css/chroma.css
-hugo gen chromastyles --style=github-dark | sed 's/\./html.dark ./' >> assets/css/chroma.css
-```
+由 `scripts/build-chroma.js` 生成 `themes/pehe/assets/css/chroma.css`，包含 GitHub Light 与 GitHub Dark Dimmed 两套语法高亮配色（遵循 GitHub Primer PrettyLights tokens）。
 
 ---
 

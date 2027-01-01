@@ -174,10 +174,10 @@ ogImageURL = "https://og.eallion.com/api/og?slug="
 
   # Author Social Media
   social = [
-    { email = "eallion.s+blog@gmail.com" },
-    { keyoxide = "https://keyoxide.org/E685DDDDDDDDDDDD" },
     { mastodon = "@eallion@e5n.cc" },
     { github = "https://github.com/eallion" },
+    { twitter = "https://x.com/eallion" },
+    { reddit = "https://www.reddit.com/user/eallion" },
     { steam = "https://steamcommunity.com/id/eallion" }
   ]
 
