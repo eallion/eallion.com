@@ -797,33 +797,6 @@ html.dark .whisper-page {
   background: var(--w-hover);
 }
 
-/* Card footer */
-.whisper-post-footer {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: auto;
-  padding-top: 0.625rem;
-  border-top: 1px solid var(--w-border-subtle);
-}
-
-.whisper-open-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  margin: -0.25rem -0.5rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.5rem;
-  color: var(--w-muted);
-  font-size: 0.75rem;
-  text-decoration: none;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.whisper-open-link:hover {
-  color: var(--w-heading);
-  background: var(--w-hover);
-}
-
 /* Sentinel / load more */
 .whisper-sentinel {
   display: flex;
@@ -920,11 +893,6 @@ html.dark .whisper-page {
   line-height: 1.7;
 }
 
-.whisper-noscript a {
-  color: var(--w-muted);
-  font-size: 0.75rem;
-}
-
 /* ViewImage lightbox tools (from previous inline styles) */
 .view-image-tools {
   opacity: 1;
@@ -946,7 +914,6 @@ html.dark .whisper-page {
 @media (prefers-reduced-motion: reduce) {
   .whisper-card,
   .whisper-blurhash,
-  .whisper-open-link,
   .whisper-rich a {
     transition: none !important;
   }

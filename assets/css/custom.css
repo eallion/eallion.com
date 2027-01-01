@@ -351,11 +351,18 @@ html.dark .archive-list .archive-month-title {
   min-width: 0;
   overflow-wrap: anywhere;
   color: #3f3f46;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
-  line-height: 1.55;
+  line-height: 1.75;
   text-decoration: none;
   transition: color 0.18s ease;
+}
+
+@media (min-width: 1024px) {
+  .archive-post-link {
+    font-size: 1.125rem;
+    line-height: 1.7777778;
+  }
 }
 
 html.dark .archive-post-link {
@@ -532,10 +539,6 @@ html.dark .toc-mobile-list .archive-year-index a[data-active="true"] {
   .archive-list .archive-month-title {
     font-size: 0.625rem;
     letter-spacing: 0.07em;
-  }
-
-  .archive-post-link {
-    font-size: 0.875rem;
   }
 
   .archive-post-date {

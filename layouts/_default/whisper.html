@@ -53,7 +53,6 @@
 			<li>
 				<time datetime="{{ .created_at }}">{{ replace (substr .created_at 0 16) "T" " " }}</time>
 				<p>{{ .content | plainify }}</p>
-				<a href="{{ .url | default "https://e5n.cc/@eallion" }}" target="_blank" rel="noopener noreferrer">在 Mastodon 查看</a>
 			</li>
 			{{- end }}
 		</ol>
