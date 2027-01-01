@@ -69,6 +69,7 @@ safe_hosts = [
   "gov.cn"
 ]
 
+# 是否显示 "Not by AI" 徽章（文章作者卡片、首页）
 not_by_ai = true
 
 # 是否全站显示作者信息
@@ -102,7 +103,7 @@ ogImageURL = "https://og.eallion.com/api/og?slug="
 
 # Comment system (giscus | waline | utterances | twikoo | disqus)
 [comment]
-  enable = true
+  enable = false
   system = "twikoo"
   autoLoad = false
   linkRedirect = true
