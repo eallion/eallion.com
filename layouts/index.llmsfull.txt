@@ -107,11 +107,12 @@ Chinese ICP Title: 大大的小蜗牛
 
 ### Full Content
 
-{{ range where .Site.RegularPages "Section" "blog" -}}
-"""""
-# [{{ replace (replace .Title "[" "\\[") "]" "\\]" }}]({{ .Permalink }})：
-
-{{ .RawContent | chomp }}
-"""""
-
-{{ end }}
+{{ $articles := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- $blocks := slice -}}
+{{- range $articles -}}
+  {{- $title := replace (replace .Title "[" "\\[") "]" "\\]" -}}
+  {{- $content := .RawContent | replaceRE "(?s)\\{\\{[<%].*?[>%]\\}\\}" "" | replaceRE "\\n{3,}" "\n\n" | strings.TrimSpace -}}
+  {{- $block := printf "\"\"\"\"\"\n# [%s](%s)：\n\n%s\n\"\"\"\"\"" $title .Permalink $content -}}
+  {{- $blocks = $blocks | append $block -}}
+{{- end -}}
+{{ delimit $blocks "\n\n" }}

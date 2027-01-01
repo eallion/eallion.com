@@ -29,10 +29,19 @@ Chinese ICP Title: 大大的小蜗牛
 
 ## Articles
 
-{{ range where .Site.RegularPages "Section" "blog" -}}
-{{- $desc := or .Summary .Description .Params.summary "" | plainify | replaceRE "\\s+" " " | replaceRE "^ | $" "" -}}
-- [{{ replace (replace .Title "[" "\\[") "]" "\\]" }}]({{ .Permalink }}): {{ $desc }}
-{{ end }}
+{{ $articles := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- $lines := slice -}}
+{{- range $articles -}}
+  {{- $title := replace (replace .Title "[" "\\[") "]" "\\]" -}}
+  {{- $desc := or .Summary .Description .Params.summary "" | plainify | replaceRE "\\s+" " " | strings.TrimSpace -}}
+  {{- $line := printf "- [%s](%s)" $title .Permalink -}}
+  {{- with $desc -}}
+    {{- $line = printf "%s: %s" $line . -}}
+  {{- end -}}
+  {{- $lines = $lines | append $line -}}
+{{- end -}}
+{{ delimit $lines "\n" }}
+
 ## Feeds
 
 - [RSS Feed]({{ "index.xml" | absURL }}): 博客 RSS 订阅源。

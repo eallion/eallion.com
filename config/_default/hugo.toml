@@ -1,7 +1,6 @@
 baseURL = 'https://www.eallion.com/'
 defaultContentLanguage = "zh-cn"
 locale = 'zh-cn'
-label = "简体中文"
 title = "大大的小蜗牛"
 theme = 'pehe'
 
@@ -59,3 +58,6 @@ ignoreFiles = [
 
 [build]
   writeStats = true
+
+[languages.zh-cn]
+  label = "简体中文"

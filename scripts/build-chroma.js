@@ -110,9 +110,8 @@ function renderPalette(name, p) {
   const lines = [`/* ${name} */`];
   for (const [label, selectors, decl] of rules) {
     const declaration = decl(p);
-    for (const selector of selectors) {
-      lines.push(`/* ${label} */ ${p.scope} ${selector} { ${declaration} }`);
-    }
+    const scopedSelectors = selectors.map((selector) => `${p.scope} ${selector}`).join(', ');
+    lines.push(`/* ${label} */ ${scopedSelectors} { ${declaration} }`);
   }
   return lines.join('\n');
 }
