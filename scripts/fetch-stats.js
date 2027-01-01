@@ -7,14 +7,7 @@ const { execSync } = require('child_process');
 // Configuration
 const STATS_JSON_PATH = path.join(__dirname, '..', 'assets', 'data', 'stats', 'stats.json');
 
-// API Endpoints & Config
-const MASTODON_API_URL = 'https://e5n.cc/api/v1/accounts/111136231674527355/statuses?limit=1&exclude_replies=true&exclude_reblogs=false';
-const STEAM_WEB_API_KEY = process.env.STEAM_WEB_API_KEY;
-const STEAM_API_URL = `https://api.steampowered.com/IPlayerService/GetOwnedGames/v0001/?key=${STEAM_WEB_API_KEY}&steamid=76561197989210276&include_appinfo=true&include_played_free_games=true&format=json`;
-const NEODB_API_URL = 'https://neodb.social/api/me/shelf/complete?page=1';
-const PENTA_API_URL = 'https://penta.eallion.com/api/pentas/stats';
-
-// Default Values
+// Default Values (used when APIs fail)
 const DEFAULTS = {
     mastodon_follower: '-1',
     mastodon_following: '366',
@@ -28,6 +21,13 @@ const DEFAULTS = {
     github_hash_short: 'e57a343',
     github_repo_size: '87524'
 };
+
+// API Endpoints & Config
+const MASTODON_API_URL = 'https://e5n.cc/api/v1/accounts/111136231674527355/statuses?limit=1&exclude_replies=true&exclude_reblogs=false';
+const STEAM_WEB_API_KEY = process.env.STEAM_WEB_API_KEY;
+const STEAM_API_URL = `https://api.steampowered.com/IPlayerService/GetOwnedGames/v0001/?key=${STEAM_WEB_API_KEY}&steamid=76561197989210276&include_appinfo=true&include_played_free_games=true&format=json`;
+const NEODB_API_URL = 'https://neodb.social/api/me/shelf/complete?page=1';
+const PENTA_API_URL = 'https://penta.eallion.com/api/pentas/stats';
 
 // Environment Variables
 const NEODB_ACCESS_TOKEN = process.env.NEODB_ACCESS_TOKEN;
@@ -196,7 +196,7 @@ async function main() {
 
     // 输出失败汇总
     if (failed.length > 0) {
-        console.log(`\n⚠ ${failed.length} API(s) failed, using defaults:`);
+        console.log(`\n⚠ ${failed.length} API(s) failed, using fallback values:`);
         failed.forEach(name => console.log(`  - ${name}`));
     } else {
         console.log('\n✓ All APIs OK');
