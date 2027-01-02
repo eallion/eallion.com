@@ -5,21 +5,21 @@ description: Understand and operate the eallion.com Hugo blog repository: Ghost 
 
 # eallion.com Blog Architecture & Workflow
 
-Personal Chinese blog running since 2006. Stack: **Hugo** + self-maintained theme `themes/pehe` (git submodule) + **TailwindCSS v4** + **Ghost 6** headless CMS + Mastodon/NeoDB/Steam/GitHub/Penta data. Deployed to **Cloudflare Pages** and **Alibaba Cloud OSS**. For theme hero/banner/Tailwind UI details see the `pehe-theme-ui` skill instead.
+Personal Chinese blog running since 2006. Stack: **Hugo** + self-maintained theme `themes/pehe` (git submodule) + **TailwindCSS v4** + **Ghost 6** headless CMS + Mastodon/NeoDB/Steam/GitHub/Penta data. GitHub Actions deploys the build to **Alibaba Cloud OSS**; the repo also keeps **EdgeOne Pages** (`edgeone.json`) and **Cloudflare Pages** (`wrangler.toml`) configs. For theme hero/banner/Tailwind UI details see the `pehe-theme-ui` skill instead.
 
 ## Key Technologies
 
-- **Hugo**: static site generator (extended, v0.162.1)
+- **Hugo**: static site generator (v0.174.0)
 - **TailwindCSS v4**: CSS framework
 - **Ghost 6**: headless CMS fetched through the Admin API
 - **Node.js** (>= 24) and **pnpm**: build scripts and API integrations
-- **Cloudflare Pages** + **Alibaba Cloud OSS**: deployment targets
+- **Alibaba Cloud OSS** (workflow deploy) + **EdgeOne Pages** / **Cloudflare Pages** configs
 
 ## Core Commands
 
 - Dev (do not kill port 1313 server): `pnpm dev` = parallel `dev:css` (Tailwind watch) + `dev:hugo` (memory render, port 1313).
 - Production build: `pnpm build` = `clean` + `fetch:ghost` + `fetch:stats` + `build:css` + `build:hugo`.
-- Production pipeline actually used online: `pnpm fetch:ghost && pnpm fetch:stats && pnpm build:hugo`.
+- Production pipeline actually used online: `pnpm fetch:ghost && pnpm fetch:stats && pnpm build:css && pnpm build:hugo`.
 - Clean: `pnpm clean` (removes blog markdown, stats data, Hugo output).
 - Individual steps:
   - `pnpm fetch:ghost` / `pnpm fetch:ghost:posts` / `pnpm fetch:ghost:pages`
@@ -42,9 +42,9 @@ Personal Chinese blog running since 2006. Stack: **Hugo** + self-maintained them
 - `assets/js/`: site scripts including standalone `whisper.js`, ViewImage lightbox, fast-blurhash.
 - `assets/data/`: generated JSON (`stats/`, `friends/`, `penta/`, `whisper/`). `public/` is build output.
 - `layouts/`: root overrides of theme layouts:
-  - `_default/stats.html`, `_default/links.html`, `_default/whisper.html`, `_default/mastodon.bak`
-  - `partials/comments.html` (Mastodon-powered comments), `extend-head.html`, `extend-footer.html`
-- `scripts/`: Node/Python integrations: `ghost-fetch-posts.js`, `ghost-fetch-pages.js`, `fetch-stats.js`, `fetch-whisper.js`, `fetch-mastodon*.js`, `fetch-neodb*.js`, `ghost-delete-all.js`, `ghost-replace-text.js`, helper `lib/`.
+  - `_default/stats.html`, `_default/links.html`, `_default/whisper.html`
+  - `partials/extend-head.html`, `extend-footer.html`
+- `scripts/`: Node integrations: `ghost-fetch-posts.js`, `ghost-fetch-pages.js`, `fetch-stats.js`, `fetch-whisper.js`, `build-chroma.js`, `husky_hugo_version.js`, `ghost-delete-all.js`, `ghost-replace-text.js`, helper `lib/`.
 - `themes/pehe/`: theme (git submodule). Theme templates/partials/CSS and `assets/css/input.css` live here; keep theme generic, put site-specific strings/data in root `config/_default/params.toml`.
 - `skills/`: project skills in generic `SKILL.md` format (this one + `pehe-theme-ui`).
 - Key files:
@@ -55,7 +55,7 @@ Personal Chinese blog running since 2006. Stack: **Hugo** + self-maintained them
   - `scripts/ghost-fetch-pages.js`: fetch pages (same logic as posts)
   - `scripts/fetch-stats.js`: multi-API stats aggregator (5 services)
   - `scripts/fetch-whisper.js`: Mastodon timeline snapshot (atomic write; keeps previous snapshot on failure)
-  - `layouts/partials/comments.html`: Mastodon-powered blog comments
+  - `themes/pehe/layouts/partials/comments.html`: comment systems (giscus/waline/utterances/twikoo/disqus), disabled by default
   - `layouts/_default/whisper.html`: 说说 Mastodon timeline page (seed snapshot + silent API revalidation)
   - `layouts/_default/mastodon.html`: 嘀咕 Mastodon timeline page
   - `assets/css/input.css`: TailwindCSS entry point
@@ -77,13 +77,13 @@ Personal Chinese blog running since 2006. Stack: **Hugo** + self-maintained them
 ## External Integrations
 
 - **Ghost 6** (`ghost.eallion.com`): headless CMS via Admin API
-- **Mastodon** (`e5n.cc`): 嘀咕 timeline, 说说 whisper snapshot, blog comments
+- **Mastodon** (`e5n.cc`): 嘀咕 timeline, 说说 whisper snapshot
 - **NeoDB**: book and movie tracking data
 - **Penta** (`penta.eallion.com`): page view statistics
 - **Steam**: gaming stats
 - **GitHub API**: repository stats
-- **Cloudflare Pages**: primary hosting
-- **Alibaba Cloud OSS**: secondary hosting for China
+- **Alibaba Cloud OSS**: deployed by GitHub Actions
+- **EdgeOne Pages / Cloudflare Pages**: optional deployment configs in repo
 
 ## Environment & Secrets
 
@@ -93,11 +93,11 @@ Personal Chinese blog running since 2006. Stack: **Hugo** + self-maintained them
   - `STEAM_WEB_API_KEY`: Steam API
   - `GITHUB_TOKEN`: optional — 60 req/h without, 5000 req/h with
 - Never print, paste, hardcode, or commit secrets; never inspect `.env.local` contents unnecessarily.
-- Node `>=24`, pnpm; Hugo extended v0.162.1.
+- Node `>=24`, pnpm 12.28.0; Hugo v0.174.0.
 
 ## Site-Specific Feature Notes
 
-- Comments: Mastodon API context/replies; global toggle `[comment].enable` in `params.toml` + per-article frontmatter check in theme `single.html`.
+- Comments: configurable in `[comment]` in `params.toml` (giscus/waline/utterances/twikoo/disqus); currently disabled (`enable = false`, `system = "twikoo"`) with per-article frontmatter check in theme `single.html`.
 - Stats page uses 4 data layers: Hugo computed, external APIs (5 services), friends JSON, client-side JS.
 - Mastodon "嘀咕" timeline page uses `layouts/_default/mastodon.html` (theme) / root overrides; Mastodon posts power comments too.
 - Whisper "说说" page: build-time snapshot in `assets/data/whisper/statuses.json` injected as seed JSON with `noscript` fallback; client script does localStorage cache + stale-while-revalidate and foreground ETag checks; standalone `assets/css/whisper.css` + `assets/js/whisper.js` are minified/fingerprinted with SRI; mobile renders chronological single column, desktop balances 3 columns; HTML content is sanitized with a DOMParser allowlist.
@@ -131,7 +131,7 @@ Personal Chinese blog running since 2006. Stack: **Hugo** + self-maintained them
 3. **Content missing**: confirm fetch ran (`pnpm fetch:ghost`), post visibility/status filter, `content/blog` generated markdown, frontmatter `draft`/`date`, `buildFuture`.
 4. **Layout/CSS unexplained**: inspect compiled class presence, Tailwind v4 support, cascade/override from `custom.css`/`theme.css`, and root `layouts/` overriding theme partials.
 5. **Theme exampleSite regression**: build exampleSite to verify theme changes are not coupled to site-specific params/content.
-6. **Deploy check**: GitHub Actions deploy to Cloudflare Pages + Alibaba OSS; root `wrangler.toml`, `edgeone.json`; don't modify deployment configs without asking.
+6. **Deploy check**: GitHub Actions deploys to Alibaba OSS; root `wrangler.toml`, `edgeone.json` are optional deployment configs; don't modify deployment configs without asking.
 
 ## Verification Checklist
 

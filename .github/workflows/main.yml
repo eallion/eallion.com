@@ -42,17 +42,6 @@ jobs:
           hugo-version: '0.174.0'
           extended: false
 
-      - name: Cache Hugo Resources
-        uses: actions/cache@v5
-        id: cache-hugo
-        with:
-          path: |
-            resources/_gen
-            ${{ env.HUGO_CACHEDIR }}
-          key: ${{ runner.os }}-hugo-${{ hashFiles('content/**', 'assets/**', 'layouts/**', 'config/**', 'static/**', 'pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-hugo-
-
       - name: Cache Hugo Modules
         uses: actions/cache@v5
         with:
@@ -64,7 +53,7 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v5
         with:
-          version: 11
+          version: 12.28.0
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -82,35 +71,31 @@ jobs:
 #         with:
 #           version: "latest"
 
+      - name: Fetch Site Data
+        timeout-minutes: 5
+        run: |
+          echo "📚 Fetching full site data..."
+          pnpm run fetch:ghost
+          pnpm run fetch:stats
+
+      - name: Cache Hugo Resources
+        uses: actions/cache@v5
+        id: cache-hugo
+        with:
+          path: |
+            resources/_gen
+            ${{ env.HUGO_CACHEDIR }}
+          key: ${{ runner.os }}-hugo-${{ hashFiles('content/**', 'assets/**', 'layouts/**', 'config/**', 'static/**', 'pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-hugo-
+
       - name: Build Site
         id: build
         timeout-minutes: 5
         run: |
           echo "🔨 Starting build..."
-
-          echo "📚 Fetching full site data..."
-          # 使用 set +e 允许命令失败而不立即退出
-          set +e
-
-          # 执行 fetch 脚本，如果任何一个失败，FETCH_STATUS 将非 0
-          (
-            set -e
-            pnpm run fetch:ghost
-            pnpm run fetch:stats
-          )
-          FETCH_STATUS=$?
-
-          # 恢复 set -e
-          set -e
-
-          if [ $FETCH_STATUS -ne 0 ]; then
-            echo "⚠️ Data fetching failed. Skipping build and deployment."
-            echo "should_deploy=false" >> $GITHUB_OUTPUT
-            # 正常退出，保持 workflow 为绿色
-            exit 0
-          fi
-
-          # Build Hugo site
+          echo "🎨 Building CSS..."
+          pnpm run build:css
           echo "🏗️  Building Hugo site..."
           pnpm run build:hugo
 

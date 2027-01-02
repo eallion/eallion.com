@@ -109,10 +109,14 @@ function updateGithubWorkflow(version) {
 
 // 7. 主流程
 (async () => {
-    const versions = await getHugoVersions();
-    // updateModuleToml(versions);
-    // updateVercelJson(versions.hugoVersion);
-    // updateCnbYml(versions.hugoVersion);
+    let versions;
+    try {
+        versions = await getHugoVersions();
+    } catch (err) {
+        console.warn(`跳过 Hugo 版本更新：获取版本失败（${err && err.message ? err.message : err}）`);
+        return;
+    }
+
     updateWranglerToml(versions.hugoVersion);
     updateEdgeoneJson(versions.hugoVersion);
     updateGithubWorkflow(versions.hugoVersion);

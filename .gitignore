@@ -17,6 +17,7 @@
 /content/*
 !/content/go.md
 !/content/_index.md
+!/content/search/
 
 assets/data/stats/
 

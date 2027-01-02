@@ -55,6 +55,8 @@ ignoreFiles = [
     path = '{/milestone,/milestone/**}'
   [[search.excludes]]
     path = '{/go,/go/**}'
+  [[search.excludes]]
+    path = '{/search,/search/**}'
 
 [build]
   writeStats = true

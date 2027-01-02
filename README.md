@@ -66,7 +66,7 @@ origin	git@git.eallion.com:eallion/eallion.com.git (push)
 
 ##### 架构备忘
 
-- 国内、境外：统一部署至腾讯云 [EdgeOne Pages](https://edgeone.ai/)
+- GitHub Actions 构建产物部署至阿里云 OSS；仓库另保留腾讯云 [EdgeOne Pages](https://edgeone.ai/)（`edgeone.json`）与 Cloudflare Pages（`wrangler.toml`）部署配置。
 
 ---
 
@@ -91,7 +91,7 @@ Ghost Admin API → ghost-fetch-*.js → Markdown (content/blog/) → Hugo (内�
 pnpm build
 
 # 仅拉取 Ghost 内容 + 构建
-pnpm fetch:ghost && pnpm fetch:stats && pnpm build:hugo
+pnpm fetch:ghost && pnpm fetch:stats && pnpm build:css && pnpm build:hugo
 ```
 
 ### Ghost 内容拉取
@@ -188,7 +188,7 @@ pnpm theme:update
 
 嘀咕页面 [`/mastodon`](https://www.eallion.com/mastodon/) 展示 Mastodon 个人实例 [`e5n.cc/@eallion`](https://e5n.cc/@eallion) 的数据。
 
-博客评论系统也基于 Mastodon，通过 Mastodon API 拉取嘟文回复作为文章评论。
+博客评论系统通过 `config/_default/params.toml` 的 `[comment]` 配置（支持 giscus、Waline、utterances、twikoo、Disqus），当前未启用。
 
 ---
 
